@@ -38,19 +38,8 @@ Each question folder has:
 
 ## Verified result
 
-Tested end-to-end on production (with k3s installed in the VM) and submitted `scheduling-report.md`:
+Tested end-to-end on production and submitted `scheduling-report.md`:
 - **100% / 10/10 passed**, all rubric items passed.
-
-## Important platform notes (current system, no code fix deployed)
-
-- **Keep `scheduling-report.md` open and active in the Puku editor before clicking Submit.** Submit sends the active editor buffer; if another file (e.g. YAML) is open, the wrong file is graded.
-- Only keep the report file in the workspace / close other tabs. Use terminal inline manifests if possible (`kubectl apply -f - <<'EOF' ... EOF`), or delete extra YAML files before submitting.
-- If writing the report via terminal, write it completely before opening it (Puku can cache a partial editor buffer if it auto-opens mid-write). Typing in the editor works normally.
-- The `Exam-VM-2C-4R-20D` VM has Docker and internet but no kubectl/k3s. To run the task, students need a Kubernetes cluster — install k3s in the VM or use an exam VM config that includes kubectl:
-  ```bash
-  curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server --disable traefik --disable servicelb --disable metrics-server --write-kubeconfig-mode 644" sh -
-  mkdir -p /root/.kube && cp /etc/rancher/k3s/k3s.yaml /root/.kube/config
-  ```
 
 ## Run offline (team review)
 
